@@ -24,6 +24,26 @@ Build locally with the five supplied inputs:
 
 Generated local files: reference/core.json, audit-v2.json, review-v2.json, viet-unpromoted.json. Raw dictionary and derived word lists must remain local unless redistribution rights are verified. The public repository contains code and aggregate statistics only. Use npm run build:legacy for the old builder; rebuild the packet fingerprint when switching cores. No claim of 99% ASCII restoration accuracy.
 
+## Architecture terminology: 2K syllable core / 20K lexical reference
+
+A reproducible count of the local v0.2 core (see [aggregate audit](reference/audit-syllables-v2.json)):
+
+| Quantity | Count |
+|---|---:|
+| Corroborated lexical entries | 17,730 |
+| Supplemental constituent syllable entries | 1,912 |
+| Reference units | 19,642 |
+| Syllable occurrences (including repetition) | 36,676 |
+| Distinct Unicode syllable forms | 5,129 |
+| Distinct tone-neutral orthographic roots | 2,159 |
+| ASCII keys | 1,380 |
+| CVNSS4.0 syllable keys | 5,129 |
+| Ambiguous CVNSS4.0 syllable keys in this subset | 0 |
+
+**2K** is an approximate architecture label: remove only the five Unicode tone marks from NFD and recompose NFC, preserving vowel-quality marks (ă, â, ê, ô, ơ, ư) and đ. The 2,159 observed roots are not the full CVNSS4.0 inventory or a phonemic inventory. The 1,912 supplemental entries are not the root count. **20K** means 19,642 reference units, not 19,642 independent words. A syllable ID such as học / hocr can be reused across compound words. A compact ID-based lexical store and Vcorplus contextual weights are design directions, not implemented or benchmarked claims.
+
+Reproduce locally: `node tools/audit-syllables.cjs reference/core.json`. The audit records the input SHA-256 and source fingerprints. Only aggregate counts are published. The runtime and converter remain unchanged.
+
 ## Previous runtime documentation
 
 # CVNCor — Vietnamese Canonical Reference Core

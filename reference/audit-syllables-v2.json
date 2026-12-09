@@ -1,0 +1,22 @@
+{
+  "schema": "cvncor/syllable-audit/1",
+  "coreSha256": "5caf183a298c4137c881e39d1e0f33a255edee3a133557b2cc38ce16eec65e51",
+  "policy": "strict-dual-evidence-v2",
+  "sourceHashes": {
+    "hp": "9d853db3e52fb557edcae20c75d03d870f7536aaa6a7ded5e59233555cf91301",
+    "viet": "44445d77f5b7d5dc4c0f7a976c496951d7925d41da1524f863d87b0f4c3d2b3d",
+    "hpSus": "aebf0df2588a4d31e7a9eb86107b594668d6870df61d636dd37e94da8ea903c7",
+    "vietSus": "07296dec1e0038d7a01bbbb3e3dc986ad6ace750c18f7ef5aa994bea868fb22a",
+    "converter": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708"
+  },
+  "referenceUnits": 19642,
+  "lexicalEntries": 17730,
+  "supplementalSyllables": 1912,
+  "syllableOccurrences": 36676,
+  "distinctUnicodeSyllables": 5129,
+  "distinctToneNeutralRoots": 2159,
+  "distinctAsciiKeys": 1380,
+  "distinctCvssKeys": 5129,
+  "ambiguousCvssKeys": 0,
+  "rootDefinition": "NFD; remove five Vietnamese tone marks only; NFC; preserve vowel quality and đ. Observed corpus subset, not full CVNSS4.0 inventory."
+}
