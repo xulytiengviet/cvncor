@@ -8,6 +8,10 @@ Live site: https://xulytiengviet.github.io/cvncor/
 - MIT code, Apache-2.0 model / derived vocabulary (see [sources](site/SOURCES.md)); converter and OCR dictionary not republished. Public CI: npm run test:public and npm run test:browser (Chromium); private full Core: npm test / npm run test:all with local reference/core.json. Serving root on localhost or GitHub Pages is required for full model.
 - Existing legacy demo engine remains for regression only. New entrypoint is site/runtime.js + site/worker.js + site/app.js.
 
+## Ghi nhận tác giả CVNSS4.0
+
+Chữ VN song song 4.0 (CVNSS4.0) do Kiều Trường Lâm và Trần Tư Bình đồng sáng tác và được cấp bản quyền tác giả (số 1850/2020/QTG) vào ngày 25/3/2020. Giấy phép MIT của CVNCor chỉ áp dụng cho mã nguồn do dự án phát triển; không thay thế quyền tác giả của CVNSS4.0 hoặc giấy phép của thành phần bên thứ ba.
+
 ## Earlier v0.2 documentation (historical; browser implementation superseded)
 
 # CVNCor — Long Ngo · MIT
@@ -58,7 +62,7 @@ Reproduce locally: `node tools/audit-syllables.cjs reference/core.json`. The aud
 
 ## Previous runtime documentation
 
-# CVNCor — Vietnamese Canonical Reference Core
+# CVNCor
 
 CVNSS4.0 + Vietnamese dictionary + weighted acyclic lexical lattice. Strict common Vietnamese only; no named entities, abbreviations, code-mixed content or special symbols. Caller must assert common-text scope; ambiguous lowercase names cannot be recognized reliably from text alone.
 

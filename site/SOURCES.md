@@ -10,3 +10,7 @@ CVNCor software (Long Ngo) is MIT. The bundled model is not MIT: Copyright 2017 
 - Core 20K remains private/local, verified against SHA-256 5caf183a298c4137c881e39d1e0f33a255edee3a133557b2cc38ce16eec65e51. No upload of typed text or local files. Browser syllable Viterbi does not implement SDK multi-syllable DAG. No semantic or 99% benchmark claim. No guarantee of identification of lowercase names.
 - Scoring: independently implemented first-order DP with backpointers, 0.8 bigram / 0.2 smoothed unigram; optional lambda and context bonuses are illustrative. Model probabilities are not calibrated correctness. Unknown or protected tokens remain unchanged; no full CVNSS code emitted for partial results. Full code still needs disambiguation metadata for collisions.
 - Runtime architecture inspired by chukhongdau (Worker, revision guard, explicit failures); no Apache source code copied into MIT runtime. Worker model files are served from the same origin. Chrome/Edge/Firefox/Safari modern support required for Worker, crypto.subtle and DecompressionStream. On unsupported devices, use the labeled fallback.
+
+## Ghi nhận tác giả CVNSS4.0
+
+Chữ VN song song 4.0 (CVNSS4.0) do Kiều Trường Lâm và Trần Tư Bình đồng sáng tác và được cấp bản quyền tác giả (số 1850/2020/QTG) vào ngày 25/3/2020. Thông tin ghi nhận do chủ dự án cung cấp. Đây không phải giấy phép tái phân phối converter; trạng thái quyền phân phối không thay đổi.
