@@ -9,6 +9,9 @@
   "scripts": {
     "test": "node --test test/core.test.cjs",
     "build": "node tools/refine.cjs",
-    "build:legacy": "node tools/build.cjs"
-  }
+    "build:legacy": "node tools/build.cjs",
+    "test:site": "node --test test/site.test.mjs"
+  },
+  "license": "MIT",
+  "author": "Long Ngo"
 }
