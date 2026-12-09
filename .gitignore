@@ -1,3 +1,5 @@
 local/
 reference/core.json
 node_modules/
+reference/review-v2.json
+reference/viet-unpromoted.json

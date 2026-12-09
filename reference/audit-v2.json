@@ -1,0 +1,44 @@
+{
+  "policy": "strict-dual-evidence-v2",
+  "hpRows": 31937,
+  "hpDistinctHeadwords": 28674,
+  "hpFlagged": 8034,
+  "vietRows": 101101,
+  "vietUnique": 101101,
+  "vietAmbiguityRows": 997,
+  "explicitScopeRows": 3,
+  "previousUnits": 23167,
+  "strictUnits": 19642,
+  "strictLexical": 17730,
+  "strictSyllableFallback": 1912,
+  "singleSourceUnits": 3524,
+  "hpAcceptedRows": 18911,
+  "reviewRows": 13026,
+  "reviewByReason": {
+    "OCR_REVIEW": 8033,
+    "EXPLICIT_SCOPE_SIGNAL": 3,
+    "SINGLE_SOURCE": 3552,
+    "FORMAT_OR_CODEC_OR_UNSUPPORTED": 1438
+  },
+  "reviewCorroboratedRows": 5388,
+  "vietOnlyNotInCandidateCore": 81459,
+  "syllableKeys": {
+    "ascii": {
+      "keys": 1380,
+      "ambiguous": 1022
+    },
+    "cvss": {
+      "keys": 5129,
+      "ambiguous": 0
+    }
+  },
+  "roundtripPassed": 19642,
+  "localRuntimeTests": "6/6",
+  "sourceHashes": {
+    "hp": "9d853db3e52fb557edcae20c75d03d870f7536aaa6a7ded5e59233555cf91301",
+    "viet": "44445d77f5b7d5dc4c0f7a976c496951d7925d41da1524f863d87b0f4c3d2b3d",
+    "hpSus": "aebf0df2588a4d31e7a9eb86107b594668d6870df61d636dd37e94da8ea903c7",
+    "vietSus": "07296dec1e0038d7a01bbbb3e3dc986ad6ace750c18f7ef5aa994bea868fb22a",
+    "converter": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708"
+  }
+}

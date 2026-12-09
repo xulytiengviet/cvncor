@@ -1,6 +1,6 @@
 {
   "name": "cvncor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "main": "src/core.cjs",
   "engines": {
@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "node --test test/core.test.cjs",
-    "build": "node tools/build.cjs"
+    "build": "node tools/refine.cjs",
+    "build:legacy": "node tools/build.cjs"
   }
 }

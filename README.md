@@ -1,3 +1,23 @@
+# CVNCor v0.2 — Canonical refinement
+
+Strict mode is now the default builder. CVNSS4.0 converter and runtime mapping remain unchanged.
+
+- 31,937 HP OCR records; 28,674 distinct raw headwords; 8,034 flagged records.
+- 101,101 Viet101k lines. 997 ambiguity CSV groups are not errors and are not blacklisted.
+- 17,730 corroborated lexical entries + 1,912 corroborated constituent syllables = 19,642 reference units.
+- 3,524 single-source units isolated; 13,026 HP records retained in review (including 5,388 Viet101k matches); 81,459 Viet101k entries not in the candidate core.
+- All 19,642 units passed local packet encode/decode and deaccent checks; existing six runtime tests passed.
+- Two-source agreement is not independent linguistic validation. The stricter dictionary can reduce coverage and remove legitimate alternatives. UNIQUE_IN_CORE never proves semantic correctness. The source scope checks are conservative heuristics, not full NER or etymological classification.
+
+Build locally with the five supplied inputs:
+
+    npm run build -- HP.json Viet.txt HP-suspects.csv Viet-suspects.csv local/converter.cjs
+    npm test
+
+Generated local files: reference/core.json, audit-v2.json, review-v2.json, viet-unpromoted.json. Raw dictionary and derived word lists must remain local unless redistribution rights are verified. The public repository contains code and aggregate statistics only. Use npm run build:legacy for the old builder; rebuild the packet fingerprint when switching cores. No claim of 99% ASCII restoration accuracy.
+
+## Previous runtime documentation
+
 # CVNCor — Vietnamese Canonical Reference Core
 
 CVNSS4.0 + Vietnamese dictionary + weighted acyclic lexical lattice. Strict common Vietnamese only; no named entities, abbreviations, code-mixed content or special symbols. Caller must assert common-text scope; ambiguous lowercase names cannot be recognized reliably from text alone.
