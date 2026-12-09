@@ -1,0 +1,13 @@
+{
+  "name": "cvncor",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/core.cjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/core.test.cjs",
+    "build": "node tools/build.cjs"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "rows": 31937,
+  "flagged": 8034,
+  "format": 891,
+  "codec": 548,
+  "accepted": 22464,
+  "lexicalCount": 21255,
+  "syllableFallback": 1912,
+  "unique": 23167,
+  "corroborated": 19643,
+  "converterTests": 23,
+  "localTestSuites": 6,
+  "accuracy": "not benchmarked"
+}
