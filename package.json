@@ -12,7 +12,9 @@
     "build:legacy": "node tools/build.cjs",
     "test:site": "node --test test/site.test.mjs",
     "test:runtime": "node --test test/runtime.test.cjs",
-    "test:all": "node --test test/core.test.cjs test/site.test.mjs test/runtime.test.cjs"
+    "test:all": "node --test test/core.test.cjs test/site.test.mjs test/runtime.test.cjs",
+    "test:public": "node --test test/core-public.test.cjs test/site.test.mjs test/runtime.test.cjs",
+    "test:browser": "node test/browser-smoke.cjs"
   },
   "license": "MIT",
   "author": "Long Ngo"

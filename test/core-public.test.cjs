@@ -1,0 +1,5 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),{createEngine,strip}=require('../src/core.cjs');
+const core={schema:'cvncor/1',entries:[['tôi','toiy'],['đang','dagp'],['đi','di'],['học','hocr'],['mua','mua'],['bàn','banl'],['bản','banz'],['đi học','di hocr'],['tôi đang','toiy dagp']].map(([text,cvss],i)=>({id:String(i),text,cvss,ascii:strip(text)}))};
+const e=createEngine(core),o={assumeCommonText:true};
+test('SDK public fixture: exact roundtrip and invalid residual',()=>{for(const row of core.entries){const p=e.encode(row.text,o);assert.equal(p.status,'ENCODED');assert.equal(e.decode(p,o).text,row.text);assert.equal(e.deaccent(row.text,o).text,row.ascii);assert.equal(e.decode({...p,core:'wrong'},o).status,'ABSTAIN');}const p=e.encode('tôi  đang đi học,\n tôi đi học.',o);assert.equal(e.decode(p,o).text,'tôi  đang đi học,\n tôi đi học.');});
+test('SDK public fixture: ambiguous path and outside scope',()=>{const r=e.restore('toi mua ban',o);assert.equal(r.status,'ABSTAIN');assert.equal(strip(r.suggestion),'toi mua ban');assert.equal(e.restore('toi 123',o).status,'ABSTAIN');assert.equal(e.restore('toi di hoc').status,'ABSTAIN');});

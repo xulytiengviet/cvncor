@@ -14,5 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm run test:all
+      - run: npm run test:public
       - run: node --check site/runtime.js && node --check site/worker.js && node --check site/app.js
+      - name: Real Chromium browser smoke
+        run: npm run test:browser
