@@ -15,7 +15,7 @@ function draw(r){
  for(let i=0;i<r.cols.length-1;i++)svg.append(svgEl('line',{x1:x(i)+102,y1:y(r.path[i])+24,x2:x(i+1)-3,y2:y(r.path[i+1])+24,stroke:'#9d2827','stroke-width':2.6,'marker-end':'url(#arr)'}));
  r.cols.forEach((col,i)=>{svg.append(svgEl('text',{x:x(i)+51,y:26,'text-anchor':'middle',fill:'#235a64','font-size':13,'font-family':'monospace'},r.words[i]));col.forEach(([w,c],j)=>{const active=r.path[i]===j,box=svgEl('g',{});box.append(svgEl('rect',{x:x(i),y:y(j),width:102,height:48,rx:6,fill:active?'#f7e6db':'#fffaf0',stroke:active?'#9d2827':'#d2bfa1','stroke-width':active?2:1}),svgEl('text',{x:x(i)+51,y:y(j)+19,'text-anchor':'middle',fill:active?'#9d2827':'#30271f','font-size':14,'font-weight':active?700:400},w),svgEl('text',{x:x(i)+51,y:y(j)+37,'text-anchor':'middle',fill:'#235a64','font-size':10,'font-family':'monospace'},c));box.append(svgEl('title',{},w+' · '+c));svg.append(box)})});
 }
-let pending=null,last=null,composing=false;
+let last=null,composing=false,drawFrame=null;
 const labels={SUGGESTION:'GỢI Ý',UNIQUE_IN_DEMO:'DUY NHẤT TRONG TẬP',ABSTAIN:'GIỮ NGUYÊN',EMPTY:'CHƯA CÓ DỮ LIỆU'};
 function details(r){
  if(!$('technical').open)return;
@@ -28,22 +28,32 @@ function details(r){
 function show(r){
  last=r;countInput();const panel=$('output').closest('.result-panel');panel.dataset.state=r.status;
  $('output').textContent=r.status==='EMPTY'?'Kết quả sẽ xuất hiện tại đây.':r.status==='ABSTAIN'?r.text:nfc(r.text);
- $('liveMessage').textContent=r.status==='EMPTY'?'':r.status==='ABSTAIN'?'Giữ nguyên đầu vào — '+r.reason:r.status==='SUGGESTION'?(r.margin===0?'Có nhiều đường đồng điểm. Đây là một gợi ý, hãy kiểm tra lại.':'Gợi ý theo ngữ cảnh minh họa · chưa xác nhận đúng nghĩa.'):'Một đường trong tập ứng viên hiện tại · chưa xác nhận đúng nghĩa.';
+ $('liveMessage').textContent=r.status==='EMPTY'?'':r.status==='ABSTAIN'?'Giữ nguyên đầu vào — '+r.reason:r.status==='SUGGESTION'?(r.margin===0?'Có nhiều đường đồng điểm. Đây là một gợi ý, hãy kiểm tra lại.':'Gợi ý từ tập dữ liệu đang nạp · không bảo đảm đúng ý định.'):'Một đường trong tập ứng viên hiện tại · không bảo đảm đúng ý định.';
  $('alternative').textContent=r.alternative?'Phương án khác: '+nfc(r.alternative):'';
- $('copyOutput').disabled=r.status==='EMPTY'||r.status==='ABSTAIN';$('copyOutput').textContent='Sao chép';$('lambdaVal').textContent=$('lambda').value;details(r);
+ $('copyOutput').disabled=r.status==='EMPTY'||r.status==='ABSTAIN';$('copyOutput').textContent='Sao chép';$('lambdaVal').textContent=$('lambda').value;refreshDetails();
 }
 function render(){
- clearTimeout(pending);pending=null;if(composing)return;
+ if(composing)return;
  const input=$('input').value;if(!input.trim()){show({status:'EMPTY',text:'',reason:'Chưa nhập câu.'});return}
  const start=performance.now();try{const r=solve(input,index,Number($('lambda').value),$('context').value,$('assert').checked);r.ms=performance.now()-start;show(r)}catch{show({status:'ABSTAIN',text:input,reason:'Không thể xử lý dữ liệu hiện tại.'})}
 }
-function schedule(){
- countInput();clearTimeout(pending);last=null;$('output').textContent=$('input').value.trim()?'…':'Kết quả sẽ xuất hiện tại đây.';$('output').closest('.result-panel').dataset.state='PENDING';$('liveMessage').textContent=$('input').value.trim()?'Đang khôi phục dấu…':'';$('alternative').textContent='';$('copyOutput').disabled=true;details(null);
- if(!composing)pending=setTimeout(render,100);
+// Publish the result synchronously for each committed input event.
+ // Defer only the optional, potentially large SVG explanation.
+function refreshDetails(){
+ if(drawFrame!==null){cancelAnimationFrame(drawFrame);drawFrame=null;}
+ if(!$('technical').open)return;
+ drawFrame=requestAnimationFrame(()=>{drawFrame=null;details(last);});
 }
-$('input').addEventListener('input',schedule);$('input').addEventListener('compositionstart',()=>{composing=true;schedule()});$('input').addEventListener('compositionend',()=>{composing=false;schedule()});
+function onInput(event){
+ countInput();
+ if(composing||event.isComposing)return;
+ render();
+}
+$('input').addEventListener('input',onInput);
+$('input').addEventListener('compositionstart',()=>{composing=true;last=null;$('copyOutput').disabled=true;$('liveMessage').textContent='Đang nhập văn bản…';refreshDetails();});
+$('input').addEventListener('compositionend',()=>{composing=false;render();});
 $('clear').addEventListener('click',()=>{$('input').value='';render();$('input').focus()});
-$('technical').addEventListener('toggle',()=>details(last));for(const id of ['lambda','context','assert'])$(id).addEventListener('input',render);
+$('technical').addEventListener('toggle',refreshDetails);for(const id of ['lambda','context','assert'])$(id).addEventListener('input',render);
 document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>{$('input').value=b.dataset.example;render();$('input').focus()}));
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(nfc($(b.dataset.copy).textContent));b.textContent='Đã sao chép'}catch{b.textContent='Hãy chọn và sao chép thủ công'}}));
 $('load').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>40*1024*1024)throw Error('Tệp quá lớn.');index=indexCore(JSON.parse(await f.text()));$('dataset').textContent='Core cục bộ · '+Object.keys(index).length+' khóa';$('loadMessage').textContent='Đã nạp dữ liệu.';render()}catch(err){$('loadMessage').textContent='Không nạp được: '+err.message}});
