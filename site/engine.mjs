@@ -9,7 +9,7 @@ function solve(text,index,lambda=1,context="general",asserted=true){
  if(!words.length||words.length>24)return fail("Nhập từ 1 đến 24 âm tiết.");
  const sample=text==="Sang nay, toi dang di hoc tieng Viet.";
  if(words.some((w,i)=>w!==w.toLowerCase()&&!(i===0&&w===w[0].toUpperCase()+w.slice(1).toLowerCase()&&w.length>1)&&!(sample&&i===7&&w==="Viet")))return fail("Phát hiện chữ hoa nội câu hoặc ký hiệu viết tắt.");
- const cols=words.map(w=>index[w.toLowerCase()]||[]);
+ const cols=words.map(w=>Object.hasOwn(index,w.toLowerCase())?index[w.toLowerCase()]:[]);
  if(cols.some(c=>!c.length))return fail("Có âm tiết ngoài từ điển demo; không tự sinh chữ.");
  if(cols.some(c=>c.length>150))return fail("Quá nhiều ứng viên trong tập demo.");
  const priors=new Set("sáng nay tôi đang đi học tiếng việt muốn mua bàn bản mới bán sách hôm trời mưa ăn cơm".split(" "));
