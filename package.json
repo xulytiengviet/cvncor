@@ -1,6 +1,6 @@
 {
   "name": "cvncor",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "main": "src/core.cjs",
   "engines": {
@@ -10,7 +10,9 @@
     "test": "node --test test/core.test.cjs",
     "build": "node tools/refine.cjs",
     "build:legacy": "node tools/build.cjs",
-    "test:site": "node --test test/site.test.mjs"
+    "test:site": "node --test test/site.test.mjs",
+    "test:runtime": "node --test test/runtime.test.cjs",
+    "test:all": "node --test test/core.test.cjs test/site.test.mjs test/runtime.test.cjs"
   },
   "license": "MIT",
   "author": "Long Ngo"

@@ -1,3 +1,15 @@
+# CVNCor v0.3 — Production Browser Runtime (candidate release)
+
+Live site: https://xulytiengviet.github.io/cvncor/
+
+- Public runtime: 6,427 codec-checked single-syllable spellings, 1,518 ASCII keys, 67 collision groups. Same-origin pinned Underthesea model: 13,563 unigrams / 224,993 bigrams. Separate from the private Canonical Core v0.2 (19,642 units).
+- Immediate input events; Web Worker; one in-flight request plus latest revision; visible loading / partial / error states; fallback seed if model fails. Unknown words and protected capitalization remain unchanged, no full code for partial result. Core does not accept digits or special symbols. Proper-name detection is heuristic; only ordinary Vietnamese text.
+- Local Core import verifies the exact v0.2 fingerprint before indexing. Browser uses syllable Viterbi; SDK remains unchanged and supports lexical DAG. No semantic proof, independent benchmark or production SLA yet.
+- MIT code, Apache-2.0 model / derived vocabulary (see [sources](site/SOURCES.md)); converter and OCR dictionary not republished. To test: npm run test:all. Serving root on localhost or GitHub Pages is required for full model.
+- Existing legacy demo engine remains for regression only. New entrypoint is site/runtime.js + site/worker.js + site/app.js.
+
+## Earlier v0.2 documentation (historical)
+
 # CVNCor — Long Ngo · MIT
 
 **Research demo:** https://xulytiengviet.github.io/cvncor/ (GitHub Pages).
